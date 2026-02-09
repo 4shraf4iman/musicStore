@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RHYTHM HOUSE | Premium Instruments Malaysia</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        music: {
+                            red: '#E11D48',     /* Electric Red */
+                            dark: '#0a0a0a',    /* Almost Black */
+                            gray: '#171717',    /* Dark Gray */
+                            light: '#e5e5e5',   /* Off White */
+                            accent: '#FACC15'   /* Yellow Accent */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Anton', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-gig': "linear-gradient(to bottom, rgba(10,10,10,0.3), rgba(10,10,10,1)), url('https://images.unsplash.com/photo-1493225255756-d9584f8606e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333; }
+        ::-webkit-scrollbar-thumb:hover { background: #E11D48; }
+
+        /* Pop-in Animation */
+        .pop-in {
+            opacity: 0;
+            transform: scale(0.95) translateY(20px);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .pop-in.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        /* Glitch Effect on Hover (Simple CSS) */
+        .glitch-hover:hover {
+            text-shadow: 2px 2px 0px #E11D48, -2px -2px 0px #00ffff;
+        }
+    </style>
+</head>
+<body class="bg-music-dark text-music-light font-sans antialiased selection:bg-music-red selection:text-white">
+
+    <nav x-data="{ mobileMenuOpen: false, scrolled: false }" 
+         @scroll.window="scrolled = (window.pageYOffset > 50)"
+         :class="scrolled ? 'bg-music-dark/95 border-b border-white/10 py-4' : 'bg-transparent py-6'"
+         class="fixed w-full top-0 z-50 transition-all duration-300 backdrop-blur-sm">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            
+            <a href="#" class="text-3xl font-display tracking-wider text-white italic transform -skew-x-10">
+                RHYTHM <span class="text-music-red">HOUSE</span>
+            </a>
+
+            <div class="hidden md:flex items-center space-x-8 font-bold uppercase tracking-widest text-xs">
+                <a href="#guitars" class="hover:text-music-red transition-colors">Guitars</a>
+                <a href="#drums" class="hover:text-music-red transition-colors">Drums</a>
+                <a href="#keys" class="hover:text-music-red transition-colors">Keys</a>
+                <a href="#services" class="hover:text-music-red transition-colors">Repairs</a>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#contact" class="px-6 py-2 bg-white text-black font-black uppercase text-sm hover:bg-music-red hover:text-white transition-all transform hover:-translate-y-1 skew-x-[-10deg]">
+                    <span class="skew-x-[10deg] inline-block">Visit Store</span>
+                </a>
+            </div>
+
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-white">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+
+        <div x-show="mobileMenuOpen" class="absolute top-full left-0 w-full bg-music-gray border-b border-white/10 md:hidden flex flex-col py-4">
+            <a href="#guitars" @click="mobileMenuOpen = false" class="px-6 py-3 font-bold uppercase hover:text-music-red">Guitars</a>
+            <a href="#drums" @click="mobileMenuOpen = false" class="px-6 py-3 font-bold uppercase hover:text-music-red">Drums</a>
+            <a href="#keys" @click="mobileMenuOpen = false" class="px-6 py-3 font-bold uppercase hover:text-music-red">Keys</a>
+            <a href="#services" @click="mobileMenuOpen = false" class="px-6 py-3 font-bold uppercase hover:text-music-red">Services</a>
+        </div>
+    </nav>
+
+    <header class="relative h-screen flex items-center bg-hero-gig bg-cover bg-center bg-fixed">
+        <div class="container mx-auto px-6 relative z-10 pop-in visible">
+            <span class="inline-block px-3 py-1 bg-music-red text-white text-xs font-bold uppercase tracking-widest mb-4 transform -skew-x-12">
+                Authorized Dealer: Fender, Gibson, Yamaha
+            </span>
+            <h1 class="text-6xl md:text-8xl lg:text-9xl font-display text-white leading-[0.85] mb-6 glitch-hover">
+                AMPLIFY<br>YOUR SOUL
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-xl mb-10 font-light">
+                Malaysia's premier destination for musicians. From vintage classics to modern shreds, we have the gear to define your sound.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="#guitars" class="px-8 py-4 bg-music-red text-white font-bold uppercase tracking-wider hover:bg-white hover:text-black transition-colors">
+                    Shop Gear
+                </a>
+                <a href="#services" class="px-8 py-4 border border-white text-white font-bold uppercase tracking-wider hover:bg-white hover:text-black transition-colors">
+                    Book Lessons
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-10 right-10 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-xs uppercase tracking-widest text-gray-500 rotate-90 origin-bottom translate-y-[-20px]">Scroll</span>
+            <div class="h-16 w-[1px] bg-white/20"></div>
+        </div>
+    </header>
+
+    <section id="guitars" class="py-24 bg-music-dark">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-end mb-12 pop-in">
+                <div>
+                    <h2 class="text-4xl md:text-6xl font-display text-white">JUST ARRIVED</h2>
+                    <p class="text-music-red font-bold uppercase tracking-widest mt-2">Electric & Acoustic</p>
+                </div>
+                <a href="#" class="hidden md:block text-gray-500 hover:text-white border-b border-gray-700 pb-1">View Full Inventory</a>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="group bg-music-gray rounded-sm overflow-hidden pop-in border border-white/5 hover:border-music-red/50 transition-all duration-300">
+                    <div class="relative h-80 overflow-hidden bg-white">
+                        <img src="https://images.unsplash.com/photo-1550985616-10810253b84d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-contain p-4 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-black text-white text-xs font-bold px-2 py-1 uppercase">Best Seller</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-1">Stratocaster Pro II</h3>
+                        <p class="text-gray-500 text-sm mb-4">Olympic White, Maple Fingerboard</p>
+                        <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                            <span class="text-2xl font-display text-music-red">RM 6,299</span>
+                            <button onclick="buyItem('Fender Stratocaster Pro II')" class="text-xs font-bold uppercase hover:text-music-red flex items-center gap-2">
+                                Buy Now <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group bg-music-gray rounded-sm overflow-hidden pop-in border border-white/5 hover:border-music-red/50 transition-all duration-300">
+                    <div class="relative h-80 overflow-hidden bg-white">
+                        <img src="https://images.unsplash.com/photo-1556449895-a33c9dba33dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-contain p-4 group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-1">Les Paul Standard 60s</h3>
+                        <p class="text-gray-500 text-sm mb-4">Iced Tea Burst, AA Flame Top</p>
+                        <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                            <span class="text-2xl font-display text-music-red">RM 11,500</span>
+                            <button onclick="buyItem('Gibson Les Paul Standard 60s')" class="text-xs font-bold uppercase hover:text-music-red flex items-center gap-2">
+                                Buy Now <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group bg-music-gray rounded-sm overflow-hidden pop-in border border-white/5 hover:border-music-red/50 transition-all duration-300">
+                    <div class="relative h-80 overflow-hidden bg-white">
+                        <img src="https://images.unsplash.com/photo-1525201548942-d8732f6617a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="w-full h-full object-contain p-4 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 left-4 bg-music-red text-white text-xs font-bold px-2 py-1 uppercase">Sale</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-1">Martin D-28 Acoustic</h3>
+                        <p class="text-gray-500 text-sm mb-4">Sitka Spruce & East Indian Rosewood</p>
+                        <div class="flex justify-between items-center border-t border-white/10 pt-4">
+                            <span class="text-2xl font-display text-music-red">RM 13,800</span>
+                            <button onclick="buyItem('Martin D-28 Acoustic')" class="text-xs font-bold uppercase hover:text-music-red flex items-center gap-2">
+                                Buy Now <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="drums" class="py-24 bg-zinc-900 relative">
+        <div class="container mx-auto px-6">
+             <div class="grid lg:grid-cols-2 gap-12">
+                 
+                 <div class="relative group overflow-hidden h-96 pop-in cursor-pointer" onclick="buyItem('Custom Drum Kit Inquiry')">
+                    <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-80">
+                    <div class="absolute inset-0 flex flex-col justify-end p-10 bg-gradient-to-t from-black via-transparent to-transparent">
+                        <h3 class="text-4xl font-display text-white italic">PERCUSSION</h3>
+                        <p class="text-gray-300 mt-2">Pearl, Tama, and DW Kits available.</p>
+                        <span class="mt-4 text-music-red font-bold uppercase text-sm tracking-widest flex items-center gap-2">
+                            Explore Drums <div class="w-8 h-[2px] bg-music-red"></div>
+                        </span>
+                    </div>
+                 </div>
+
+                 <div id="keys" class="relative group overflow-hidden h-96 pop-in cursor-pointer" onclick="buyItem('Keyboard/Synth Inquiry')">
+                    <img src="https://images.unsplash.com/photo-1552422535-c45813c61732?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-80">
+                    <div class="absolute inset-0 flex flex-col justify-end p-10 bg-gradient-to-t from-black via-transparent to-transparent">
+                        <h3 class="text-4xl font-display text-white italic">SYNTH & KEYS</h3>
+                        <p class="text-gray-300 mt-2">Nord, Yamaha, Korg Workstations.</p>
+                        <span class="mt-4 text-music-red font-bold uppercase text-sm tracking-widest flex items-center gap-2">
+                            Explore Keys <div class="w-8 h-[2px] bg-music-red"></div>
+                        </span>
+                    </div>
+                 </div>
+
+             </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 bg-music-dark text-center">
+        <div class="container mx-auto px-6">
+            <span class="text-music-red font-bold tracking-widest uppercase text-sm mb-2 block">Keep It Playing</span>
+            <h2 class="text-4xl md:text-6xl font-display text-white mb-12">THE WORKSHOP</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <div class="bg-music-gray p-8 border border-white/5 hover:border-music-red transition-colors pop-in">
+                    <div class="w-12 h-12 bg-music-red/10 text-music-red flex items-center justify-center rounded-full mx-auto mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Guitar Setup</h3>
+                    <p class="text-gray-400 text-sm">Action adjustment, intonation, fret polishing, and restringing. Get your axe stage-ready.</p>
+                    <p class="text-music-red font-bold mt-4">From RM 80</p>
+                </div>
+
+                <div class="bg-music-gray p-8 border border-white/5 hover:border-music-red transition-colors pop-in">
+                    <div class="w-12 h-12 bg-music-red/10 text-music-red flex items-center justify-center rounded-full mx-auto mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Amplifier Repair</h3>
+                    <p class="text-gray-400 text-sm">Tube biasing, capacitor replacement, and general diagnostics for tube and solid-state amps.</p>
+                    <p class="text-music-red font-bold mt-4">Diagnostics RM 50</p>
+                </div>
+
+                <div class="bg-music-gray p-8 border border-white/5 hover:border-music-red transition-colors pop-in">
+                    <div class="w-12 h-12 bg-music-red/10 text-music-red flex items-center justify-center rounded-full mx-auto mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Music Academy</h3>
+                    <p class="text-gray-400 text-sm">One-on-one lessons for Guitar, Drums, Piano, and Vocals. Professional instructors.</p>
+                    <p class="text-music-red font-bold mt-4">RM 150 / Month</p>
+                </div>
+            </div>
+            
+            <button onclick="buyItem('Book a Service Appointment')" class="mt-12 px-8 py-4 bg-white text-black font-black uppercase text-sm hover:bg-music-red hover:text-white transition-all transform hover:-translate-y-1">
+                Book Appointment
+            </button>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-black border-t border-white/10 pt-20 pb-10">
+        <div class="container mx-auto px-6 grid md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-1 md:col-span-2">
+                <a href="#" class="text-4xl font-display italic text-white mb-6 block">RHYTHM HOUSE</a>
+                <p class="text-gray-400 max-w-sm">
+                    The heartbeat of the local music scene. We don't just sell instruments; we fuel dreams. Join the community.
+                </p>
+            </div>
+            
+            <div>
+                <h4 class="text-white font-bold uppercase tracking-widest mb-6">Visit Us</h4>
+                <p class="text-gray-400 mb-2">No. 55, Jalan Telawi 3,</p>
+                <p class="text-gray-400 mb-2">Bangsar Baru,</p>
+                <p class="text-gray-400">59100 Kuala Lumpur.</p>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold uppercase tracking-widest mb-6">Hours</h4>
+                <p class="text-gray-400 mb-2 flex justify-between"><span>Mon-Fri</span> <span>11am - 9pm</span></p>
+                <p class="text-gray-400 mb-2 flex justify-between"><span>Sat-Sun</span> <span>10am - 10pm</span></p>
+            </div>
+        </div>
+
+        <div class="container mx-auto px-6 border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+            <p class="text-gray-600 text-sm">&copy; 2024 Rhythm House. Rock on.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="text-gray-500 hover:text-music-red transition-colors">Instagram</a>
+                <a href="#" class="text-gray-500 hover:text-music-red transition-colors">Facebook</a>
+                <a href="#" class="text-gray-500 hover:text-music-red transition-colors">YouTube</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. WhatsApp Buying Logic
+        function buyItem(productName) {
+            // --- YOUR PHONE NUMBER HERE ---
+            const shopPhone = "60123456789"; 
+            // ------------------------------
+            
+            const text = `Hi Rhythm House, I am interested in buying/booking: *${productName}*. Is it available?`;
+            const url = `https://wa.me/${shopPhone}?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 2. Pop-in Animation Observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.pop-in').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
